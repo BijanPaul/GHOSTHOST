@@ -51,13 +51,6 @@ Go to the live website link above.
 
 **Tip:** If you use VS Code, install the *Live Server* extension, right-click `index.html` and choose **Open with Live Server**.
 
-### Optional: use the Gemini API
-GhostHost also works without an API key. If you want AI-written stories:
-1. Get a free API key from Google AI Studio.
-2. Add your key where the project asks for it. **Never upload your real key to GitHub.**
-
----
-
 
 
 
