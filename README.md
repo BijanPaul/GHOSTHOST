@@ -34,23 +34,33 @@ Built for **Kiroween 2026** using **Kiro**.
 ---
 
 ## 🚀 How to Open and Run
+🌐 For All Users
 
-No installation is needed. GhostHost runs in the browser.
+You can also experience GhostHost directly through the live website without downloading anything:
 
-**Option 1: Open the live website**
-Go to the live website link above.
+Live Website: https://ghosthost-original.netlify.app/
 
-**Option 2: Run it on your computer**
-1. Download this repository: click **Code → Download ZIP** and unzip it, or run:
-   ```
-   git clone https://github.com/[your-username]/ghosthost.git
-   ```
-2. Open the `ghosthost` folder.
-3. Double-click **`index.html`** to open it in your browser (Chrome or Edge is best).
-4. Enter your **name**, a **place** and a **fear level**, then click the button to get your ghost story.
+👻 How to Use GhostHost
 
-**Tip:** If you use VS Code, install the *Live Server* extension, right-click `index.html` and choose **Open with Live Server**.
+Open the GhostHost website.
 
+Enter your name.
+
+Enter your desired location.
+
+Choose your preferred fear level.
+
+Start your horror experience.
+
+Enjoy your personalized supernatural adventure!
+
+⚙️ System Requirements
+
+A computer or laptop.
+
+A modern web browser (Google Chrome, Microsoft Edge, Firefox, etc.).
+
+An internet connection for accessing the live website and loading any externally hosted resources.
 
 
 
