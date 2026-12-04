@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GhostHost - Your Name. Your Place. Your Ghost Story.</title>
+  <meta name="description" content="GhostHost is a spooky storybook maker. Enter your name, a place and a fear level to get a personalised ghost story.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Eater&family=IM+Fell+English:ital@0;1&family=Nosifer&family=Pirata+One&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <svg class="logo-ghost" viewBox="0 0 24 28" aria-hidden="true" focusable="false">
+        <path d="M12 1C6.5 1 3.5 5 3.5 10V25L6.5 22.5L9.3 25L12 22.5L14.7 25L17.5 22.5L20.5 25V10C20.5 5 17.5 1 12 1Z" fill="currentColor"/>
+        <circle cx="9" cy="10.5" r="2" fill="#0d0716"/>
+        <circle cx="15" cy="10.5" r="2" fill="#0d0716"/>
+        <ellipse cx="12" cy="16" rx="1.6" ry="2.2" fill="#0d0716"/>
+      </svg>
+      <span class="logo-text">GhostHost</span>
+    </a>
+    <nav class="nav" aria-label="Main menu">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <a href="info.html">More Info</a>
+      <a href="author.html">Author</a>
+      <a onclick="window.open('https://wa.me/917551839442?text=Hi%20!%20TEAM%20GHOSTHOST,%20I%20am%20interest%20to%20more%20information%20about%20GHOSTHOST', '_blank')">Contact Us</a>
+    </nav>
+  </header>
+
+  <div class="sky" aria-hidden="true">
+    <div class="moon"></div>
+
+    <div class="mist mist-back"></div>
+    <div class="haze"></div>
+    <div class="fog fog5"></div>
+    <div class="fog fog3"></div>
+    <div class="fog fog2"></div>
+    <div class="fog fog1"></div>
+    <div class="fog fog4"></div>
+    <div class="mist mist-mid"></div>
+  </div>
+
+  <div class="fog-front" aria-hidden="true">
+    <div class="mist mist-front"></div>
+  </div>
+
+  <!-- Dark mode: darkness with a light that follows the cursor -->
+  <div id="lights" class="lights" aria-hidden="true"></div>
+  <button type="button" id="light-toggle" class="light-toggle" aria-pressed="true">
+    <span class="lt-icon" aria-hidden="true"></span><span id="light-label">Dark mode: on</span>
+  </button>
+
+  <!-- Movie-style chapter preview -->
+  <div id="cinema" class="cinema" hidden role="dialog" aria-modal="true" aria-label="Chapter preview" tabindex="-1">
+    <div class="cin-bar cin-bar-top"></div>
+    <div class="cin-bar cin-bar-bottom"></div>
+    <div class="cin-stage">
+      <p id="cin-session" class="cin-session"></p>
+      <p id="cin-kicker" class="cin-kicker">A GhostHost Original</p>
+      <h2 id="cin-title" class="cin-title"></h2>
+      <p id="cin-chapter" class="cin-chapter"></p>
+      <p id="cin-time" class="cin-time"></p>
+      <p id="cin-credit" class="cin-credit"></p>
+    </div>
+    <button type="button" id="cin-skip" class="cin-skip">Skip &#9656;</button>
+  </div>
+
+  <main class="wrap">
+    <header class="hero">
+      <h1 class="title">GhostHost</h1>
+      <p class="tagline">Your Name. Your Place. Your Ghost Story.</p>
+      <p class="sub">A spooky storybook maker. Thrill. Read. Share.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="form-title">
+      <h2 id="form-title" class="panel-title">Enter your details</h2>
+      <form id="story-form" novalidate>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" maxlength="30" placeholder="Rohan" autocomplete="off">
+
+        <label for="place">Haunted location</label>
+        <select id="place" name="place">
+          <option value="" disabled selected>Choose a haunted location</option>
+          <option value="Bhangarh Fort, Rajasthan">Bhangarh Fort, Rajasthan</option>
+          <option value="Kuldhara Village, Rajasthan">Kuldhara Village, Rajasthan</option>
+          <option value="Dow Hill, West Bengal">Dow Hill, West Bengal</option>
+          <option value="Dumas Beach, Gujarat">Dumas Beach, Gujarat</option>
+          <option value="Lambi Dehar Mines, Uttarakhand">Lambi Dehar Mines, Uttarakhand</option>
+          <option value="Shaniwar Wada, Maharashtra">Shaniwar Wada, Maharashtra</option>
+          <option value="GP Block, Uttar Pradesh">GP Block, Uttar Pradesh</option>
+          <option value="Agrasen Ki Baoli, Delhi">Agrasen Ki Baoli, Delhi</option>
+          <option value="Jatinga, Assam">Jatinga, Assam</option>
+          <option value="National Library, Kolkata">National Library, Kolkata</option>
+          <option value="Ramoji Film City, Telangana">Ramoji Film City, Telangana</option>
+          <option value="Brij Raj Bhavan Palace, Rajasthan">Brij Raj Bhavan Palace, Rajasthan</option>
+          <option value="Three Kings Church, Goa">Three Kings Church, Goa</option>
+          <option value="Savoy Hotel, Uttarakhand">Savoy Hotel, Uttarakhand</option>
+          <option value="Malcha Mahal, Delhi">Malcha Mahal, Delhi</option>
+          <option value="other">Other (type your own horror location)</option>
+        </select>
+        <input id="place-other" name="place-other" type="text" maxlength="50" placeholder="Type your horror location" autocomplete="off" hidden>
+
+        <label for="fear">Fear level</label>
+        <select id="fear" name="fear">
+          <option value="mild">Mild</option>
+          <option value="scary">Scary</option>
+          <option value="extreme" selected>Extreme</option>
+        </select>
+
+        <label for="session-pick">Session number</label>
+        <select id="session-pick" name="session-pick">
+          <option value="" selected>Any session (random)</option>
+          <option value="1">Session 1</option><option value="2">Session 2</option><option value="3">Session 3</option><option value="4">Session 4</option><option value="5">Session 5</option><option value="6">Session 6</option><option value="7">Session 7</option><option value="8">Session 8</option><option value="9">Session 9</option><option value="10">Session 10</option><option value="11">Session 11</option><option value="12">Session 12</option><option value="13">Session 13</option><option value="14">Session 14</option><option value="15">Session 15</option>
+        </select>
+
+        <p id="error" class="error" role="alert"></p>
+        <button type="submit" class="btn primary">Generate story</button>
+      </form>
+    </section>
+
+    <section id="book" class="book" aria-live="polite" hidden>
+      <p id="chapter-label" class="chapter-label"></p>
+      <p id="story-name" class="story-name"></p>
+
+      <aside id="casefile" class="casefile" aria-label="Paranormal case file">
+        <h3 class="casefile-title">Paranormal case file</h3>
+        <dl>
+          <dt>Location</dt><dd id="cf-location"></dd>
+          <dt>Time of event</dt><dd id="cf-time"></dd>
+          <dt>Temperature</dt><dd id="cf-temp"></dd>
+          <dt>Entity</dt><dd id="cf-entity"></dd>
+          <dt>Witness</dt><dd id="cf-witness"></dd>
+          <dt>EVP voices</dt><dd id="cf-evp"></dd>
+          <dt>Cold spots</dt><dd id="cf-cold"></dd>
+          <dt>Shadow figures</dt><dd id="cf-shadow"></dd>
+          <dt>Objects moved</dt><dd id="cf-objects"></dd>
+          <dt>Activity index</dt><dd id="cf-activity"></dd>
+        </dl>
+        <div class="emf">
+          <span class="emf-label">EMF</span>
+          <div id="cf-emf" class="emf-bars"></div>
+        </div>
+      </aside>
+
+      <h2 id="story-title" class="story-title"></h2>
+      <div id="story-body" class="story-body"></div>
+
+      <div id="ending-block" class="ending-block" hidden>
+        <p class="choose">Choose your ending:</p>
+        <div id="endings" class="endings"></div>
+        <p id="ending-text" class="ending-text"></p>
+      </div>
+
+      <div class="chapter-nav">
+        <button type="button" id="prev-chapter" class="btn" disabled>&#9666; Previous chapter</button>
+        <button type="button" id="next-chapter" class="btn primary">Next chapter &#9656;</button>
+      </div>
+
+      <div class="session-nav" aria-label="Sessions">
+        <button type="button" id="prev-session" class="btn" disabled>&#9666;&#9666; Previous session</button>
+        <button type="button" id="next-session" class="btn">Next session &#9656;&#9656;</button>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="copy" class="btn">Copy</button>
+        <button type="button" id="download" class="btn">Download</button>
+        <button type="button" id="again" class="btn">Generate again</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+
+      <section id="more" class="more" aria-labelledby="more-title" hidden>
+        <h3 id="more-title" class="more-title">More like this</h3>
+        <div id="more-list" class="more-list"></div>
+      </section>
+    </section>
+
+    <footer class="foot">
+      <p>Dive into the unknown... with GhostHost</p>
+    </footer>
+  </main>
+
+  <footer class="f">
+    Copyright &copy; 2026 Team GhostHost Inc. All rights reserved.<br>
+    Where Every Story Hides a Mystery.
+    Enter the Unknown. Embrace the Fear.
+    Every Shadow Has a Secret. Every Story Has a Dark Side.
+    Dare to Read. Dare to Believe. Dare to Explore.<br>
+
+    GhostHost — Your Gateway to the Unexplained.<br>
+  </footer>
+
+  <script src="stories.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
